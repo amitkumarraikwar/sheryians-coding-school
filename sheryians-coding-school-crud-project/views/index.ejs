@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserPage Form</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="main min-h-screen bg-zinc-900">
+        <h1 class="text-white px-5 py-2 font-mono text-4xl text-center ">User Form</h1>
+        <form class="text-white shadow-xs rounded-lg p-5 mx-auto w-1/2 mt-10 mb-10" action="/create" method="post">
+            <input type="url" class="outline-none border border-zinc-700 rounded-lg p-2 w-full mb-2" name="image" placeholder="Paste your image url">
+            <input type="text" class="outline-none border border-zinc-700 rounded-lg p-2 w-full" placeholder="Enter your Username" name="username">
+            <input type="text" name="firstname" class="outline-none border border-zinc-700 rounded-lg p-2 w-full mt-2" placeholder="Enter your Firstname">
+            <input type="text" name="middlename" class="outline-none border border-zinc-700 rounded-lg p-2 w-full mt-2" placeholder="Enter your Middlename">
+            <input type="text" name="lastname" class="outline-none border border-zinc-700 rounded-lg p-2 w-full mt-2" placeholder="Enter your Lastname">
+            <input type="email" name="email" class="outline-none border border-zinc-700 rounded-lg p-2 w-full mt-2" placeholder="Enter your Email">
+            <textarea name="bio" class="outline-none border border-zinc-700 rounded-lg p-2 w-full mt-2" placeholder="Enter your Bio" rows="5"></textarea>
+            <input type="submit" value="Submit" class="bg-blue-500 text-white block w-full mt-2 p-2 rounded-lg">
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Card</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="main min-h-screen bg-zinc-900 text-white p-5">
+
+        <div class="card-outer border border-zinc-700 rounded-xl p-5
+                    flex items-center gap-5 max-w-xl mx-auto
+                    bg-zinc-800/50 hover:border-purple-500
+                    transition-colors">
+
+            <!-- Profile Image -->
+            <img
+                src="<%= user.image %>"
+                alt="User profile"
+                class="h-20 w-20 rounded-full object-cover shrink-0"
+            >
+
+            <!-- User Information -->
+            <div class="flex-1 min-w-0">
+
+                <h1 class="text-xl font-semibold truncate">
+                    <%= user.username %>
+                </h1>
+
+                <p class="text-purple-400 text-sm truncate">
+                    <%= user.email %>
+                </p>
+
+                <p class="text-zinc-400 text-sm mt-2 line-clamp-2">
+                    <%= user.bio %>
+                </p>
+
+            </div>
+
+            <!-- See More Button -->
+            <div class="shrink-0">
+                <a
+                    href="/users/<%= user._id %>"
+                    class="bg-purple-600 hover:bg-purple-700
+                           px-4 py-2 rounded-lg text-sm
+                           font-medium transition-colors"
+                >
+                    See More
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</body>
+</html>
