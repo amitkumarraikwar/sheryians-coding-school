@@ -1,22 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UserPage Form</title>
+    <title>All Users</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
-    <div class="main min-h-screen bg-zinc-900">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+<body class="bg-zinc-900 text-white">
+
+    <div class="min-h-screen p-5">
+
+        <h1 class="text-3xl font-bold mb-8 text-center">
+            All Users
+        </h1>
+
+        <div class="flex flex-col items-center gap-4">
 
             <% users.forEach(user => { %>
-
                 <%- include("./partials/userCard", { user }) %>
-
             <% }) %>
 
         </div>
+
     </div>
+
 </body>
 </html>
