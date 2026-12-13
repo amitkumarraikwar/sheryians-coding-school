@@ -1,22 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | NovaEdge</title>
+    <title>Home | NovaEdge</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
 <body class="min-h-screen bg-[#080808] text-white">
 
     <!-- Background Glow -->
-    <div class="fixed top-[-150px] left-[-100px] w-[400px] h-[400px] bg-purple-600/15 blur-[150px] rounded-full pointer-events-none"></div>
-    <div class="fixed bottom-[-150px] right-[-100px] w-[400px] h-[400px] bg-purple-500/10 blur-[150px] rounded-full pointer-events-none"></div>
+    <div
+        class="fixed top-[-150px] left-[-100px] w-[400px] h-[400px] bg-purple-600/10 blur-[150px] rounded-full pointer-events-none">
+    </div>
 
     <!-- Navbar -->
-    <nav class="relative z-10 border-b border-white/10 bg-black/50">
-        <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+    <nav class="relative z-10 border-b border-white/10 bg-black/70">
+        <div class="max-w-3xl mx-auto px-5 py-5 flex items-center justify-between">
 
             <a href="/" class="flex items-center gap-2 text-lg font-bold">
                 <span class="w-3 h-3 border-[3px] border-purple-400 rounded-full"></span>
@@ -24,10 +25,17 @@
             </a>
 
             <div class="flex items-center gap-5">
-                <a href="/" class="text-sm text-gray-300 hover:text-purple-400 transition">Home</a>
+                <a href="/" class="text-sm text-purple-400 font-semibold">
+                    Home
+                </a>
+
+                <a href="/profile" class="text-sm text-gray-300 hover:text-purple-400 transition">
+                    Profile
+                </a>
 
                 <form action="/logout" method="POST">
-                    <button type="submit" class="text-sm bg-white text-black px-5 py-2 rounded-lg font-semibold hover:bg-purple-500 hover:text-white transition">
+                    <button type="submit"
+                        class="bg-white text-black px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-500 hover:text-white transition">
                         Logout
                     </button>
                 </form>
@@ -38,142 +46,164 @@
 
 
     <!-- Main Content -->
-    <main class="relative z-10 max-w-5xl mx-auto px-5 py-12">
+    <main class="relative z-10 max-w-3xl mx-auto px-5 py-10">
 
         <!-- Page Heading -->
-        <div class="mb-10">
-            <p class="text-purple-400 text-xs font-semibold uppercase tracking-[3px] mb-3">
-                Account Overview
-            </p>
-
-            <h1 class="text-3xl sm:text-4xl font-bold">
-                My Profile
-            </h1>
-
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold">Your Feed</h1>
             <p class="text-gray-400 text-sm mt-2">
-                Manage your personal information and account details.
+                Share your thoughts with everyone.
             </p>
         </div>
 
 
-        <!-- Profile Card -->
-        <section class="bg-[#111] border border-white/10 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(168,85,247,0.05)]">
+        <!-- Create Post -->
+        <section class="bg-[#111] border border-white/10 rounded-2xl p-5 sm:p-6 mb-8">
 
-            <!-- Banner -->
-            <div class="h-40 bg-gradient-to-r from-[#3b0764] via-[#7e22ce] to-[#a855f7] relative">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-            </div>
+            <form action="/post" method="POST">
 
+                <label for="content" class="block text-sm font-semibold mb-4">
+                    What's on your mind?
+                </label>
 
-            <!-- Profile Details -->
-            <div class="px-6 sm:px-10 pb-10">
+                <textarea name="content" id="content" rows="4" placeholder="Write something..." required
+                    maxlength="2000"
+                    class="w-full resize-none bg-[#1a1a1a] border border-white/10 rounded-xl p-4 text-sm text-white placeholder-gray-500 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20"></textarea>
 
-                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 -mt-14 relative">
-
-                    <!-- Avatar -->
-                    <div class="w-28 h-28 rounded-2xl bg-[#1c1c1c] border-4 border-[#111] flex items-center justify-center text-4xl font-bold text-purple-400 shadow-xl">
-                        <%= user.name ? user.name.charAt(0).toUpperCase() : "U" %>
-                    </div>
-
-                    <!-- Buttons -->
-                    <div class="flex gap-3 sm:mb-2">
-
-                        <a href="/edit" class="px-5 py-2.5 bg-purple-500 hover:bg-purple-400 text-white text-sm font-semibold rounded-lg transition">
-                            Edit Profile
-                        </a>
-
-                        <form action="/logout" method="POST">
-                            <button type="submit" class="px-5 py-2.5 border border-white/10 hover:bg-white/10 text-white text-sm rounded-lg transition">
-                                Logout
-                            </button>
-                        </form>
-
-                    </div>
-
+                <div class="flex justify-end mt-4">
+                    <button type="submit"
+                        class="bg-purple-500 hover:bg-purple-400 text-white font-semibold text-sm px-7 py-3 rounded-lg transition hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] active:scale-95">
+                        Post
+                    </button>
                 </div>
 
+            </form>
 
-                <!-- User Name -->
-                <div class="mt-6">
-                    <h2 class="text-2xl font-bold">
-                        <%= user.name %>
-                    </h2>
-
-                    <p class="text-gray-400 text-sm mt-1">
-                        @<%= user.username %>
-                    </p>
-
-                    <div class="inline-flex items-center gap-2 mt-4 px-3 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-green-400"></span>
-                        <span class="text-xs text-green-400 font-medium">Active Account</span>
-                    </div>
-                </div>
-
-
-                <!-- Divider -->
-                <div class="border-t border-white/10 my-8"></div>
-
-
-                <!-- Information -->
-                <div>
-                    <h3 class="text-lg font-semibold mb-6">
-                        Personal Information
-                    </h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-                        <!-- Full Name -->
-                        <div class="bg-[#191919] border border-white/5 rounded-xl p-5">
-                            <p class="text-xs text-gray-500 mb-2">FULL NAME</p>
-                            <p class="text-sm font-medium"><%= user.name %></p>
-                        </div>
-
-                        <!-- Username -->
-                        <div class="bg-[#191919] border border-white/5 rounded-xl p-5">
-                            <p class="text-xs text-gray-500 mb-2">USERNAME</p>
-                            <p class="text-sm font-medium">@<%= user.username %></p>
-                        </div>
-
-                        <!-- Email -->
-                        <div class="bg-[#191919] border border-white/5 rounded-xl p-5">
-                            <p class="text-xs text-gray-500 mb-2">EMAIL ADDRESS</p>
-                            <p class="text-sm font-medium break-all"><%= user.email %></p>
-                        </div>
-
-                        <!-- Age -->
-                        <div class="bg-[#191919] border border-white/5 rounded-xl p-5">
-                            <p class="text-xs text-gray-500 mb-2">AGE</p>
-                            <p class="text-sm font-medium"><%= user.age %> Years Old</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- Account Footer -->
-                <div class="mt-8 p-5 bg-purple-500/5 border border-purple-500/10 rounded-xl flex items-center justify-between gap-4">
-
-                    <div>
-                        <p class="text-sm font-semibold">Account Security</p>
-                        <p class="text-xs text-gray-500 mt-1">Your account information is private.</p>
-                    </div>
-
-                    <span class="text-xs text-green-400 font-semibold whitespace-nowrap">
-                        Protected
-                    </span>
-
-                </div>
-
-            </div>
         </section>
 
 
-        <!-- Footer -->
-        <p class="text-center text-xs text-gray-600 mt-10">
-            © 2026 NovaEdge. All rights reserved.
-        </p>
+        <!-- Posts Feed -->
+        <section>
+
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-xl font-bold">Recent Posts</h2>
+
+                <span class="text-xs text-gray-500">
+                    <%= posts.length %> Posts
+                </span>
+            </div>
+
+
+            <% if (posts.length===0) { %>
+
+                <div class="bg-[#111] border border-white/10 rounded-2xl p-10 text-center">
+                    <h3 class="text-lg font-semibold text-gray-300">
+                        No posts yet
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Be the first one to share something!
+                    </p>
+                </div>
+
+                <% } else { %>
+
+                    <% posts.forEach(post=> { %>
+
+                        <article
+                            class="bg-[#111] border border-white/10 rounded-2xl p-5 sm:p-6 mb-5 hover:border-purple-500/30 transition">
+
+                            <!-- Author Information -->
+                            <div class="flex items-center gap-3 mb-5">
+
+                                <div
+                                    class="w-11 h-11 shrink-0 rounded-full bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 font-bold text-lg">
+                                    <%= post.user.name.charAt(0).toUpperCase() %>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-sm font-semibold">
+                                        <%= post.user.name %>
+                                    </h3>
+
+                                    <p class="text-xs text-gray-500 mt-1">
+                                        @<%= post.user.username %>
+                                    </p>
+                                </div>
+
+                                <div class="ml-auto text-xs text-gray-500">
+                                    <%= new Date(post.createdAt).toLocaleDateString() %>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Post Content -->
+                            <div class="text-sm text-gray-200 leading-7 whitespace-pre-wrap break-words">
+                                <%= post.content %>
+                            </div>
+
+
+
+                            <!-- Post Footer -->
+                            <div class="border-t border-white/10 mt-5 pt-4 flex items-center justify-between">
+
+                                <div class="flex items-center gap-4">
+
+                                    <% const isLiked=(post.likes || []).some( like=> like.toString() ===
+                                        user._id.toString()
+                                        );
+                                        %>
+
+                                        <form action="/like/<%= post._id %>" method="POST">
+
+                                            <button type="submit" class="flex items-center gap-2 text-sm font-medium transition
+                <%= isLiked ? 'text-purple-400' : 'text-gray-400 hover:text-purple-400' %>">
+
+                                                <!-- Like Icon -->
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19"
+                                                    viewBox="0 0 24 24" fill="<%= isLiked ? 'currentColor' : 'none' %>"
+                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round" class="transition">
+                                                    <path d="M7 10v12" />
+                                                    <path
+                                                        d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 3a3.13 3.13 0 0 1 3 2.88Z" />
+                                                </svg>
+
+                                                <!-- Like / Unlike Text -->
+                                                <span>
+                                                    <%= isLiked ? "Unlike" : "Like" %>
+                                                </span>
+
+                                                <!-- Like Count -->
+                                                <span class="text-xs text-gray-500">
+                                                    (<%= (post.likes || []).length %>)
+                                                </span>
+
+                                            </button>
+
+                                        </form>
+
+                                </div>
+
+                                <!-- Profile Link -->
+                                <a href="/profile" class="text-xs text-purple-400 hover:text-purple-300 transition">
+                                    View Profile
+                                </a>
+
+                            </div>
+
+
+                        </article>
+
+                        <% }) %>
+
+                            <% } %>
+
+        </section>
 
     </main>
 
 </body>
+
 </html>

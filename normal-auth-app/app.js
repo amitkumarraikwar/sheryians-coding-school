@@ -6,6 +6,7 @@ const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
 
 const userModel = require("./models/user.model");
+const postModel = require("./models/post.model");
 
 const app = express();
 const PORT = 2026;
@@ -44,12 +45,32 @@ async function isLoggedIn(req, res, next) {
     }
 }
 
+app.get("/error", (req, res) => {
+    res.render("error")
+})
 
-// Profile Route
-app.get("/", isLoggedIn, (req, res) => {
-    res.render("index", { user: req.user });
+app.get("/", isLoggedIn, async (req, res) => {
+    try {
+        const posts = await postModel
+            .find()
+            .populate("user")
+            .sort({ createdAt: -1 });
+
+        res.render("index", {
+            user: req.user,
+            posts
+        });
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).render("error");
+    }
 });
 
+// Profile Route
+app.get("/profile", isLoggedIn, (req, res) => {
+    res.render("profile", { user: req.user });
+});
 
 // Register Routes
 app.get("/register", (req, res) => {
@@ -107,10 +128,9 @@ app.post("/register", async (req, res) => {
 
     } catch (error) {
         console.log(error);
-        res.status(500).send("Something went wrong!");
+        res.status(500).render("error");
     }
 });
-
 
 // Login Routes
 app.get("/login", (req, res) => {
@@ -165,10 +185,9 @@ app.post("/login", async (req, res) => {
 
     } catch (error) {
         console.log(error);
-        res.status(500).send("Something went wrong!");
+        res.status(500).render("error");
     }
 });
-
 
 // Logout Route
 app.post("/logout", (req, res) => {
@@ -176,6 +195,54 @@ app.post("/logout", (req, res) => {
     res.redirect("/login");
 });
 
+app.post("/post", isLoggedIn, async (req, res) => {
+    try {
+        const { content } = req.body;
+
+        if (!content || !content.trim()) {
+            return res.status(400).send("Post cannot be empty!");
+        }
+
+        let post = await postModel.create({
+            user: req.user._id,
+            content: content.trim()
+        })
+
+        req.user.post.push(post._id);
+        await req.user.save();
+        res.redirect("/");
+    } catch (error) {
+        return res.status(500).render("error");
+    }
+});
+
+app.post("/like/:id", isLoggedIn, async (req, res) => {
+    try {
+        const post = await postModel.findById(req.params.id);
+
+        if(!post) {
+            return res.status(404).send("page not found");
+        }
+
+        const isLiked = post.likes.some(
+            like => like.toString() === req.user._id.toString()
+        );
+
+        if (isLiked) {
+            await postModel.findByIdAndUpdate(req.params.id,
+                { $pull: { likes: req.user._id } }
+            )
+        } else {
+            await postModel.findByIdAndUpdate(req.params.id, {
+                $addToSet: { likes: req.user._id }
+            })
+        }
+
+        res.redirect("/")
+    } catch (error) {
+        return res.status(404).render("error");
+    }
+})
 
 // Start Server
 app.listen(PORT, () => {

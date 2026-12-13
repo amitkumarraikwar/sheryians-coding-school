@@ -1,37 +1,53 @@
-# Normal Auth App
+# NovaEdge - Authentication & Social Post App
 
-Normal Auth App is a simple user authentication and text posting application built using Node.js, Express.js, MongoDB, and EJS.
+A beginner-friendly full-stack web application built using Node.js, Express.js, MongoDB, Mongoose, and EJS.
 
-The main goal of this project is to understand how user authentication works and how users can create, manage, and interact with posts.
+The application allows users to create accounts, log in securely, manage their profiles, publish text posts, and like or unlike posts shared by other users.
 
-## Project Features
+## Features
 
-Users will be able to:
+### User Authentication
+- User registration with username, name, email, password, and age.
+- Password hashing using bcrypt.
+- User login with email and password.
+- JWT-based authentication.
+- HTTP-only cookies for storing authentication tokens.
+- Logout functionality.
+- Protected routes for authenticated users.
 
-- Create a new account.
-- Log in using their email and password.
-- Log out from their account.
-- View their own profile.
-- Create text posts and share whatever is on their mind.
-- Like and unlike posts.
-- Edit their own posts.
-- Access protected pages only when logged in.
+### User Profile
+- View personal profile information.
+- Display name, username, email, and age.
+- Access profile through the navigation bar.
 
-Users who are not logged in cannot access the profile page.
+### Posts
+- Create text-based posts.
+- Maximum post length of 2,000 characters.
+- Display posts from all users.
+- Show post author's name and username.
+- Display post creation date.
+- Sort posts by newest first.
+
+### Like & Unlike
+- Like posts shared by other users.
+- Unlike previously liked posts.
+- Display total likes on each post.
+- Highlight the Like button when the logged-in user has liked a post.
+- Prevent duplicate likes using MongoDB `$addToSet`.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Node.js | JavaScript runtime for the backend |
-| Express.js | Handles routes and server requests |
-| MongoDB | Stores user and post data |
-| Mongoose | Communicates with MongoDB |
-| EJS | Renders dynamic HTML pages |
-| Tailwind CSS | Styles the user interface |
-| bcrypt | Hashes user passwords |
-| JSON Web Token (JWT) | Handles user authentication |
-| Cookie Parser | Reads authentication cookies |
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| MongoDB | Database |
+| Mongoose | MongoDB object modeling |
+| EJS | Server-side templating |
+| Tailwind CSS | Styling |
+| bcrypt | Password hashing |
+| JSON Web Token | Authentication |
+| Cookie Parser | Reading authentication cookies |
 
 ## Project Structure
 
@@ -45,11 +61,11 @@ normal-auth-app/
 ├── views/
 │   ├── index.ejs
 │   ├── login.ejs
-│   └── register.ejs
+│   ├── register.ejs
+│   ├── profile.ejs
+│   └── error.ejs
 │
 ├── public/
-│
-├── node_modules/
 │
 ├── app.js
 ├── package.json
@@ -57,117 +73,126 @@ normal-auth-app/
 └── README.md
 ```
 
-### Folder and File Details
+## Installation
 
-**models/**
-
-Contains the database models.
-
-- `user.model.js` - Defines the structure of user data.
-- `post.model.js` - Defines the structure of post data.
-
-**views/**
-
-Contains the EJS templates used to display web pages.
-
-- `index.ejs` - Main profile page.
-- `login.ejs` - Login page.
-- `register.ejs` - Registration page.
-
-**public/**
-
-Stores static files such as images, CSS, and JavaScript files.
-
-**app.js**
-
-The main application file. It handles server setup, middleware, authentication, and application routes.
-
-## Current Development Progress
-
-### Completed
-
-- [x] Express server setup.
-- [x] EJS view engine setup.
-- [x] Registration page design.
-- [x] Login page design.
-- [x] User registration route.
-- [x] User data saved in MongoDB.
-- [x] Password hashing using bcrypt.
-- [x] Login authentication.
-- [x] JWT token generation.
-- [x] Authentication token stored in cookies.
-- [x] Protected profile route.
-- [x] Logout functionality.
-- [x] Redirect unauthenticated users to the login page.
-
-### Pending
-
-- [ ] Create text posts.
-- [ ] Display all posts.
-- [ ] Like posts.
-- [ ] Unlike posts.
-- [ ] Allow users to edit their own posts.
-- [ ] Prevent users from editing other users' posts.
-
-## How Authentication Works
-
-1. A new user creates an account using the registration page.
-2. The password is hashed before being stored in MongoDB.
-3. The user can log in using their email and password.
-4. The server checks the user's credentials.
-5. After successful login, a JWT token is generated and stored in a cookie.
-6. Protected routes verify the JWT token before allowing access.
-7. When the user logs out, the authentication cookie is cleared.
-
-## Installation and Setup
-
-**1. Clone the repository**
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/amitkumarraikwar/sheryians-coding-school.git
+git clone YOUR_REPOSITORY_URL
 ```
 
-**2. Open the project directory**
+### 2. Navigate to the Project
 
 ```bash
 cd normal-auth-app
 ```
 
-**3. Install dependencies**
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-**4. Configure environment variables**
+### 4. Start MongoDB
 
-Create a `.env` file in the root directory.
+Make sure MongoDB is installed and running locally.
 
-```env
-PORT=2026
-JWT_SECRET=your_secret_key
+The application currently connects to:
+
+```text
+mongodb://localhost:27017/authapptrail
 ```
 
-**5. Start the server**
+### 5. Start the Application
 
 ```bash
 node app.js
 ```
 
-**6. Open the application**
+Or, if you have Nodemon installed:
 
-Visit:
+```bash
+npx nodemon app.js
+```
+
+Open the application:
 
 ```text
 http://localhost:2026
 ```
 
-Make sure MongoDB is running and the database connection is configured in your project.
+## Application Routes
 
-## Project Purpose
+| Method | Route | Description |
+|---|---|---|
+| GET | `/` | Homepage and posts feed |
+| GET | `/register` | Registration page |
+| POST | `/register` | Register a new user |
+| GET | `/login` | Login page |
+| POST | `/login` | Authenticate user |
+| GET | `/profile` | View user profile |
+| POST | `/logout` | Log out user |
+| POST | `/post` | Create a new post |
+| POST | `/like/:id` | Like or unlike a post |
+| GET | `/error` | Static error page |
 
-This project is being developed for learning and practicing backend development.
+## Learning Objectives
 
-It focuses on understanding user authentication, database operations, protected routes, cookies, JWT, and CRUD operations using Node.js and Express.js.
+This project was created to practice and understand:
 
-More features will be added as development continues.
+- Express.js routing and middleware.
+- MongoDB database operations.
+- Mongoose schemas and relationships.
+- Password hashing and authentication.
+- JWT generation and verification.
+- Cookies and protected routes.
+- EJS templates and dynamic rendering.
+- CRUD operations.
+- MongoDB population using `populate()`.
+- MongoDB update operators such as `$pull` and `$addToSet`.
+- Handling form submissions using POST requests.
+
+## Current Development Status
+
+- [x] User registration
+- [x] Password hashing
+- [x] User login
+- [x] JWT authentication
+- [x] Cookie-based authentication
+- [x] Protected routes
+- [x] User profile page
+- [x] User logout
+- [x] Create text posts
+- [x] Display posts from all users
+- [x] Display post author information
+- [x] Like posts
+- [x] Unlike posts
+- [x] Display like count
+- [ ] Edit posts
+- [ ] Delete posts
+- [ ] AJAX-based Like/Unlike without page reload
+
+## Future Improvements
+
+- Add post editing and deletion.
+- Add user profile editing.
+- Add comments on posts.
+- Add user profile pictures.
+- Implement AJAX-based interactions.
+- Add pagination or infinite scrolling.
+- Improve error handling and validation.
+- Add CSRF protection and stronger authentication security.
+
+## Author
+
+**Amit Kumar Raikwar**
+
+Full Stack Web Developer
+
+GitHub: https://github.com/amitkumarraikwar
+
+Portfolio: https://amitkumarraikwar.dev
+
+---
+
+This project is part of my full-stack web development learning journey.
